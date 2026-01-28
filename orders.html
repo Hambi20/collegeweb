@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Orders | BAZAAR Vendor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <div id="header-placeholder"></div>
+
+    <main class="flex max-w-[1600px] mx-auto min-h-screen">
+        <aside id="vendor-sidebar" class="w-72 hidden lg:block"></aside>
+
+        <section class="flex-grow p-4 md:p-10">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4">
+                <div>
+                    <h2 class="text-2xl font-black text-[#1B3D6D] uppercase tracking-tighter">Order Processing</h2>
+                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Manage fulfillment and shipping logistics</p>
+                </div>
+                <div class="flex gap-2">
+                    <button class="bg-white border px-4 py-2 text-[10px] font-black uppercase hover:bg-gray-50">Pending (12)</button>
+                    <button class="bg-white border px-4 py-2 text-[10px] font-black uppercase hover:bg-gray-50">Shipped</button>
+                    <button class="bg-[#1B3D6D] text-white px-4 py-2 text-[10px] font-black uppercase">All Orders</button>
+                </div>
+            </div>
+
+            <div class="bg-white border border-gray-200 rounded-sm overflow-hidden shadow-sm">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50 border-b">
+                        <tr>
+                            <th class="p-4 text-[9px] font-black uppercase text-gray-400">Order & Date</th>
+                            <th class="p-4 text-[9px] font-black uppercase text-gray-400">Customer</th>
+                            <th class="p-4 text-[9px] font-black uppercase text-gray-400">Product Items</th>
+                            <th class="p-4 text-[9px] font-black uppercase text-gray-400">Total Revenue</th>
+                            <th class="p-4 text-[9px] font-black uppercase text-gray-400">Status</th>
+                            <th class="p-4 text-[9px] font-black uppercase text-gray-400 text-right">Fulfillment</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr class="hover:bg-gray-50/50 transition">
+                            <td class="p-4">
+                                <p class="font-black text-xs uppercase text-[#1B3D6D]">#BZ-88402</p>
+                                <p class="text-[10px] text-gray-400 font-bold">Today, 2:45 PM</p>
+                            </td>
+                            <td class="p-4">
+                                <p class="font-bold text-xs uppercase">Abebe Balcha</p>
+                                <p class="text-[9px] text-gray-400">Addis Ababa, Bole</p>
+                            </td>
+                            <td class="p-4">
+                                <p class="text-xs font-medium">1x Solar Panel 200W</p>
+                                <p class="text-[10px] text-blue-600 font-bold uppercase">+2 More Items</p>
+                            </td>
+                            <td class="p-4">
+                                <p class="font-black text-sm">18,200 ETB</p>
+                                <p class="text-[9px] text-green-600 font-bold uppercase">Paid via Telebirr</p>
+                            </td>
+                            <td class="p-4">
+                                <span class="bg-yellow-100 text-yellow-700 px-3 py-1 text-[9px] font-black uppercase rounded-full border border-yellow-200">Pending</span>
+                            </td>
+                            <td class="p-4 text-right">
+                                <button class="bg-[#1B3D6D] text-white px-4 py-2 text-[9px] font-black uppercase tracking-widest hover:bg-black transition">Process Ship</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/vendor.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merchant Oversight | BAZAAR Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --navy: #1B3D6D; --gold: #E1A94A; }
+        .verification-glow { box-shadow: 0 0 15px rgba(225, 169, 74, 0.2); }
+        .merchant-row:hover { background-color: #F8FAFC; }
+    </style>
+</head>
+<body class="bg-[#F1F5F9] min-h-screen">
+
+    <div class="flex">
+        <main class="flex-grow p-6 md:p-12">
+            
+            <div class="flex flex-col md:row justify-between items-start mb-10">
+                <div>
+                    <h1 class="text-4xl font-black text-[#1B3D6D] uppercase italic tracking-tighter">Merchant Registry</h1>
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] mt-1">Fayda ID & Business License Verification</p>
+                </div>
+                <div class="flex gap-4 mt-4">
+                    <div class="bg-white px-6 py-2 border-l-4 border-[#E1A94A] shadow-sm">
+                        <p class="text-[8px] font-black text-gray-400 uppercase">Pending Review</p>
+                        <p class="text-xl font-black text-[#1B3D6D]">12 Applicants</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="bg-white shadow-xl overflow-hidden rounded-sm">
+                        <div class="p-4 bg-[#1B3D6D] flex justify-between items-center">
+                            <h3 class="text-white text-[10px] font-black uppercase tracking-widest">Active & Pending Merchants</h3>
+                            <button class="text-white/60 hover:text-white text-[10px] uppercase font-black">Filter By Status <i class="fa-solid fa-chevron-down ml-1"></i></button>
+                        </div>
+                        
+                        <table class="w-full text-left">
+                            <tbody id="vendor-table">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <aside class="bg-white p-8 shadow-2xl border-t-4 border-[#E1A94A] sticky top-8 h-fit">
+                    <h3 class="text-xs font-black text-[#1B3D6D] uppercase mb-6 tracking-widest border-b pb-4">Verification Inspector</h3>
+                    
+                    <div id="inspector-content">
+                        <div class="text-center py-10">
+                            <i class="fa-solid fa-id-card text-gray-100 text-6xl mb-4"></i>
+                            <p class="text-[10px] font-bold text-gray-400 uppercase">Select a merchant to inspect credentials</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const VENDORS = [
+            { id: "V-101", name: "Ethio-Solar Ltd", rep: "Dawit Isaac", status: "Verified", fayda: "1234-5678-9012", tin: "TIN-88291", docs: "Approved" },
+            { id: "V-102", name: "Selam Leather", rep: "Saba Tekle", status: "Pending", fayda: "9876-5432-1098", tin: "TIN-44512", docs: "Pending Review" },
+            { id: "V-103", name: "Abyssinia Coffee", rep: "Abebe B.", status: "Verified", fayda: "5544-3322-1100", tin: "TIN-00921", docs: "Approved" }
+        ];
+
+        const renderVendors = () => {
+            const table = document.getElementById('vendor-table');
+            table.innerHTML = VENDORS.map(v => `
+                <tr class="merchant-row border-b border-gray-50 cursor-pointer transition-all" onclick="inspectVendor('${v.id}')">
+                    <td class="p-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-10 h-10 bg-gray-100 rounded-full flex items-center justify-center font-black text-[#1B3D6D] text-xs">${v.name.charAt(0)}</div>
+                            <div>
+                                <p class="text-sm font-black text-[#1B3D6D] uppercase">${v.name}</p>
+                                <p class="text-[9px] text-gray-400 font-bold uppercase">${v.rep}</p>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="p-4">
+                        <span class="text-[8px] font-black uppercase px-2 py-1 rounded-sm ${v.status === 'Verified' ? 'bg-emerald-100 text-emerald-600' : 'bg-amber-100 text-amber-600'}">
+                            ${v.status}
+                        </span>
+                    </td>
+                    <td class="p-4 text-right">
+                        <i class="fa-solid fa-chevron-right text-gray-200"></i>
+                    </td>
+                </tr>
+            `).join('');
+        };
+
+        const inspectVendor = (id) => {
+            const v = VENDORS.find(vendor => vendor.id === id);
+            const panel = document.getElementById('inspector-content');
+            panel.innerHTML = `
+                <div class="space-y-6">
+                    <div class="bg-gray-50 p-4 rounded border border-gray-100">
+                        <p class="text-[9px] font-black text-gray-400 uppercase mb-1">Fayda National ID</p>
+                        <p class="text-sm font-black text-[#1B3D6D] tracking-widest">${v.fayda}</p>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded border border-gray-100">
+                        <p class="text-[9px] font-black text-gray-400 uppercase mb-1">Business TIN</p>
+                        <p class="text-sm font-black text-[#1B3D6D] tracking-widest">${v.tin}</p>
+                    </div>
+                    <div class="space-y-2">
+                        <p class="text-[9px] font-black text-gray-400 uppercase">Documents Attached</p>
+                        <div class="flex items-center gap-2 p-2 border border-dashed border-gray-200 text-xs text-blue-600 font-bold cursor-pointer hover:bg-blue-50">
+                            <i class="fa-solid fa-file-pdf"></i> Business_License.pdf
+                        </div>
+                    </div>
+                    <div class="pt-6 grid grid-cols-2 gap-3">
+                        <button class="bg-red-50 text-red-600 py-3 text-[10px] font-black uppercase tracking-widest hover:bg-red-600 hover:text-white transition">Reject</button>
+                        <button class="bg-[#1B3D6D] text-white py-3 text-[10px] font-black uppercase tracking-widest hover:bg-[#E1A94A] transition">Approve</button>
+                    </div>
+                </div>
+            `;
+        };
+
+        document.addEventListener('DOMContentLoaded', renderVendors);
+    </script>
+</body>
+</html>

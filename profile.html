@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Settings | BAZAAR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <div id="header-placeholder"></div>
+
+    <main class="max-w-[1400px] mx-auto px-4 py-10 flex flex-col lg:flex-row gap-8">
+        <aside id="account-sidebar" class="w-full lg:w-72"></aside>
+
+        <section class="flex-grow space-y-8">
+            
+            <div class="bg-white border border-gray-200 rounded-sm shadow-sm">
+                <div class="p-6 border-b border-gray-100 bg-gray-50/50">
+                    <h2 class="text-xl font-black uppercase tracking-tighter text-[#1B3D6D]">Identity Settings</h2>
+                    <p class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">Manage your public profile and contact data</p>
+                </div>
+                
+                <form class="p-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest">First Name</label>
+                            <input type="text" value="Abebe" class="w-full border-b-2 border-gray-200 p-3 font-bold text-sm focus:border-[#E1A94A] outline-none transition bg-transparent">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Last Name</label>
+                            <input type="text" value="Balcha" class="w-full border-b-2 border-gray-200 p-3 font-bold text-sm focus:border-[#E1A94A] outline-none transition bg-transparent">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Phone Number (Verified)</label>
+                            <input type="tel" value="+251 911 22 33 44" class="w-full border-b-2 border-gray-200 p-3 font-bold text-sm focus:border-[#E1A94A] outline-none transition bg-transparent">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Email Address</label>
+                            <input type="email" value="abebe.b@bazaar.et" class="w-full border-b-2 border-gray-200 p-3 font-bold text-sm focus:border-[#E1A94A] outline-none transition bg-transparent">
+                        </div>
+                    </div>
+                    <button type="submit" class="mt-10 bg-[#1B3D6D] text-white px-10 py-4 font-black uppercase text-xs tracking-[0.2em] hover:bg-black transition shadow-lg">
+                        Update Identity
+                    </button>
+                </form>
+            </div>
+
+            <div class="bg-white border border-gray-200 rounded-sm shadow-sm">
+                <div class="p-6 border-b border-gray-100 bg-gray-50/50">
+                    <h2 class="text-xl font-black uppercase tracking-tighter text-[#1B3D6D]">Security & Access</h2>
+                </div>
+                
+                <div class="p-8 space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+                        <div class="md:col-span-1">
+                            <h4 class="font-black uppercase text-xs">Change Password</h4>
+                            <p class="text-[10px] text-gray-400 mt-1 uppercase font-bold">Update your access credentials regularly</p>
+                        </div>
+                        <div class="md:col-span-2 grid grid-cols-1 gap-4">
+                            <input type="password" placeholder="Current Password" class="w-full border p-3 text-sm bg-gray-50 outline-none focus:ring-1 ring-[#E1A94A]">
+                            <input type="password" placeholder="New Password" class="w-full border p-3 text-sm bg-gray-50 outline-none focus:ring-1 ring-[#E1A94A]">
+                            <button class="bg-gray-100 text-[#1B3D6D] px-6 py-3 font-black uppercase text-[10px] tracking-widest hover:bg-[#1B3D6D] hover:text-white transition w-max">
+                                Change Password
+                            </button>
+                        </div>
+                    </div>
+
+                    <hr class="border-gray-100">
+
+                    <div class="flex flex-col md:flex-row justify-between items-center gap-6 p-6 bg-blue-50/30 border border-blue-100/50 rounded-sm">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-[#1B3D6D] shadow-sm">
+                                <i class="fa-solid fa-shield-halved text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-black uppercase text-xs">Two-Factor Authentication</h4>
+                                <p class="text-[10px] text-gray-500 uppercase font-bold mt-1">Add an extra layer of security to your bazaar account</p>
+                            </div>
+                        </div>
+                        <button class="bg-white border-2 border-[#1B3D6D] text-[#1B3D6D] px-6 py-2 font-black uppercase text-[10px] tracking-widest hover:bg-[#1B3D6D] hover:text-white transition">
+                            Enable 2FA
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-10 flex justify-center">
+                <button class="text-red-400 hover:text-red-600 font-black uppercase text-[10px] tracking-widest transition">
+                    <i class="fa-solid fa-trash-can mr-2"></i> Close Account Permanently
+                </button>
+            </div>
+
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/account.js"></script>
+</body>
+</html>

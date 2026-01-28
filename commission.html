@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revenue Command | BAZAAR Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --navy: #1B3D6D; --gold: #E1A94A; --emerald: #10B981; }
+        .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+        .data-row:hover { background-color: #F8FAFC; transform: scale(1.005); transition: all 0.2s ease; }
+    </style>
+</head>
+<body class="bg-[#F1F5F9] min-h-screen font-sans antialiased">
+
+    <div class="flex">
+        <main class="flex-grow p-4 md:p-10">
+            
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+                <div>
+                    <h1 class="text-4xl font-black text-[#1B3D6D] uppercase italic tracking-tighter">Financial Engine</h1>
+                    <div class="flex items-center gap-2 mt-1">
+                        <span class="h-1 w-12 bg-[#E1A94A]"></span>
+                        <p class="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em]">Platform Revenue & Merchant Settlements</p>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <button class="bg-white border-2 border-[#1B3D6D] text-[#1B3D6D] px-6 py-2 text-[10px] font-black uppercase tracking-widest hover:bg-[#1B3D6D] hover:text-white transition">Export PDF</button>
+                    <button class="bg-[#1B3D6D] text-white px-6 py-2 text-[10px] font-black uppercase tracking-widest hover:bg-[#E1A94A] transition shadow-lg shadow-blue-900/20">Settle All Payouts</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div class="glass-card p-8 border-b-4 border-[#1B3D6D] shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Total Marketplace Sales</p>
+                        <i class="fa-solid fa-cart-shopping text-[#1B3D6D]/20 text-2xl"></i>
+                    </div>
+                    <h2 class="text-4xl font-black text-[#1B3D6D]">842,500 <span class="text-sm font-medium">ETB</span></h2>
+                    <p class="text-[10px] text-emerald-500 font-bold mt-2"><i class="fa-solid fa-arrow-up"></i> 12.5% vs last month</p>
+                </div>
+
+                <div class="glass-card p-8 border-b-4 border-[#E1A94A] shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <p class="text-[10px] font-black text-[#E1A94A] uppercase tracking-widest">Bazaar Commission (Net)</p>
+                        <i class="fa-solid fa-building-columns text-[#E1A94A]/20 text-2xl"></i>
+                    </div>
+                    <h2 class="text-4xl font-black text-[#1B3D6D]">84,250 <span class="text-sm font-medium">ETB</span></h2>
+                    <p class="text-[10px] text-gray-400 font-bold mt-2">Flat 10% Platform Fee Applied</p>
+                </div>
+
+                <div class="glass-card p-8 border-b-4 border-emerald-500 shadow-sm">
+                    <div class="flex justify-between items-start mb-4">
+                        <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Pending Payouts</p>
+                        <i class="fa-solid fa-clock-rotate-left text-emerald-500/20 text-2xl"></i>
+                    </div>
+                    <h2 class="text-4xl font-black text-[#1B3D6D]">156,000 <span class="text-sm font-medium">ETB</span></h2>
+                    <p class="text-[10px] text-emerald-500 font-bold mt-2">Ready for Disbursement</p>
+                </div>
+            </div>
+
+            <div class="bg-white shadow-xl overflow-hidden rounded-sm border border-gray-100">
+                <div class="p-6 bg-[#1B3D6D] flex justify-between items-center">
+                    <h3 class="text-white text-xs font-black uppercase tracking-widest">Merchant Settlement Ledger</h3>
+                    <div class="relative">
+                        <input type="text" placeholder="Search Vendor..." class="bg-white/10 border border-white/20 px-4 py-1.5 text-[10px] text-white outline-none focus:bg-white focus:text-[#1B3D6D] w-64 transition-all">
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 border-b border-gray-200">
+                                <th class="p-4 text-[10px] font-black uppercase text-gray-500">Merchant</th>
+                                <th class="p-4 text-[10px] font-black uppercase text-gray-500">Total Sales</th>
+                                <th class="p-4 text-[10px] font-black uppercase text-gray-500">Bazaar Cut (10%)</th>
+                                <th class="p-4 text-[10px] font-black uppercase text-gray-500">Merchant Payout</th>
+                                <th class="p-4 text-[10px] font-black uppercase text-gray-500">Status</th>
+                                <th class="p-4 text-[10px] font-black uppercase text-gray-500 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="revenue-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const SETTLEMENTS = [
+            { merchant: "Ethio-Solar Ltd", sales: 120000, status: "Pending" },
+            { merchant: "Selam Leather", sales: 45000, status: "Paid" },
+            { merchant: "Yirgacheffe Union", sales: 310000, status: "Processing" },
+            { merchant: "Abyssinia Tech", sales: 12500, status: "Paid" },
+            { merchant: "Gibe Apparel", sales: 89200, status: "Pending" }
+        ];
+
+        const renderSettlements = () => {
+            const body = document.getElementById('revenue-body');
+            body.innerHTML = SETTLEMENTS.map(s => {
+                const commission = s.sales * 0.10;
+                const payout = s.sales - commission;
+                return `
+                <tr class="data-row border-b border-gray-100 transition-all">
+                    <td class="p-4">
+                        <p class="text-sm font-black text-[#1B3D6D] uppercase">${s.merchant}</p>
+                        <p class="text-[9px] text-gray-400 font-bold uppercase tracking-tighter">Verified Merchant</p>
+                    </td>
+                    <td class="p-4 text-sm font-bold text-gray-600">${s.sales.toLocaleString()} ETB</td>
+                    <td class="p-4 text-sm font-black text-[#E1A94A]">${commission.toLocaleString()} ETB</td>
+                    <td class="p-4 text-sm font-black text-emerald-600">${payout.toLocaleString()} ETB</td>
+                    <td class="p-4">
+                        <span class="text-[9px] font-black uppercase px-3 py-1 rounded-full ${
+                            s.status === 'Paid' ? 'bg-emerald-100 text-emerald-600' : 
+                            s.status === 'Processing' ? 'bg-blue-100 text-blue-600' : 'bg-amber-100 text-amber-600'
+                        }">${s.status}</span>
+                    </td>
+                    <td class="p-4 text-right">
+                        <button class="text-[#1B3D6D] hover:text-[#E1A94A] transition"><i class="fa-solid fa-ellipsis-vertical"></i></button>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+        };
+
+        document.addEventListener('DOMContentLoaded', renderSettlements);
+    </script>
+</body>
+</html>

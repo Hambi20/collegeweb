@@ -1,0 +1,34 @@
+[
+  {
+    "id": "p-001",
+    "vendorId": "v-101",
+    "vendorName": "Addis Electronics",
+    "name": "Ultra-Fast Wireless Charger",
+    "price": 850,
+    "compareAtPrice": 1200,
+    "currency": "ETB",
+    "rating": 4.8,
+    "reviewsCount": 124,
+    "image": "assets/images/products/charger.jpg",
+    "category": "Electronics",
+    "isFeatured": true,
+    "stock": 15,
+    "tags": ["new", "fast-shipping"]
+  },
+  {
+    "id": "p-002",
+    "vendorId": "v-202",
+    "vendorName": "Ethio-Crafts",
+    "name": "Handmade Leather Messenger Bag",
+    "price": 2400,
+    "compareAtPrice": null,
+    "currency": "ETB",
+    "rating": 4.9,
+    "reviewsCount": 45,
+    "image": "assets/images/products/leather-bag.jpg",
+    "category": "Fashion",
+    "isFeatured": true,
+    "stock": 5,
+    "tags": ["handmade", "premium"]
+  }
+]

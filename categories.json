@@ -1,0 +1,18 @@
+[
+  {
+    "id": "cat-01",
+    "name": "Electronics",
+    "slug": "electronics",
+    "commissionRate": 12,
+    "icon": "bx-plug",
+    "itemCount": 1420
+  },
+  {
+    "id": "cat-02",
+    "name": "Agriculture",
+    "slug": "agriculture",
+    "commissionRate": 5,
+    "icon": "bx-leaf",
+    "itemCount": 3500
+  }
+]

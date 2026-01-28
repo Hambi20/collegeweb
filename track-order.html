@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Shipment | BAZAAR</title>
+    <link rel="stylesheet" href="../assets/css/variables.css">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/layout.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+
+    <div id="header-placeholder"></div>
+
+    <main class="main-container py-20">
+        <div class="max-w-xl mx-auto bg-white p-10 rounded-sm shadow-sm border border-gray-100 text-center">
+            <h1 class="text-3xl font-black text-navy-900 mb-2">Track Your Package</h1>
+            <p class="text-gray-500 text-sm mb-8">Enter your BAZAAR tracking ID to see real-time updates.</p>
+            
+            <div class="flex gap-2">
+                <input type="text" id="track-id-input" placeholder="e.g. BZ-4821-JO" 
+                       class="flex-grow border-2 border-gray-100 p-4 rounded-sm outline-none focus:border-[#E1A94A] font-mono text-lg uppercase">
+                <button onclick="simulateTracking()" class="btn-primary px-6 font-bold uppercase text-xs tracking-widest">
+                    Track
+                </button>
+            </div>
+
+            <div id="tracking-status-box" class="hidden mt-12 text-left border-t pt-8">
+                <div class="flex justify-between mb-6">
+                    <div>
+                        <p class="text-[10px] text-gray-400 font-bold uppercase">Status</p>
+                        <p class="text-green-600 font-bold">In Transit - Modjo Dry Port</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] text-gray-400 font-bold uppercase">Estimated Delivery</p>
+                        <p class="font-bold">Tomorrow, 4:00 PM</p>
+                    </div>
+                </div>
+
+                <div class="space-y-6 relative">
+                    <div class="flex gap-4 items-start">
+                        <div class="w-2 h-2 rounded-full bg-green-500 mt-1.5 ring-4 ring-green-100"></div>
+                        <div>
+                            <p class="text-sm font-bold">Handed to Courier</p>
+                            <p class="text-xs text-gray-500">Addis Ababa Logistics Center</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 items-start opacity-50">
+                        <div class="w-2 h-2 rounded-full bg-gray-300 mt-1.5"></div>
+                        <div>
+                            <p class="text-sm font-bold">Out for Delivery</p>
+                            <p class="text-xs text-gray-500">Pending...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/main.js"></script>
+    <script>
+        function simulateTracking() {
+            const input = document.getElementById('track-id-input').value;
+            if(input.length < 5) return alert("Please enter a valid code");
+            document.getElementById('tracking-status-box').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>

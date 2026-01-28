@@ -1,0 +1,22 @@
+<div class="product-card" data-id="${id}">
+    <div class="product-badge">${discountPercent}% OFF</div>
+    <div class="product-image">
+        <img src="${image}" alt="${name}" loading="lazy">
+        <button class="wishlist-btn"><i class='bx bx-heart'></i></button>
+    </div>
+    <div class="product-info">
+        <p class="vendor-tag"><i class='bx bx-store'></i> ${vendorName}</p>
+        <h3 class="product-title">${name}</h3>
+        <div class="product-rating">
+            <i class='bx bxs-star'></i>
+            <span>${rating} (${reviewsCount})</span>
+        </div>
+        <div class="product-price">
+            <span class="current-price">${currency} ${price}</span>
+            <span class="old-price">${compareAtPrice ? currency + ' ' + compareAtPrice : ''}</span>
+        </div>
+        <button class="add-to-cart-btn btn-primary" onclick="addToCart('${id}')">
+            <i class='bx bx-cart-add'></i> Add to Cart
+        </button>
+    </div>
+</div>

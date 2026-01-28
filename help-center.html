@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center & FAQ | BAZAAR</title>
+    <link rel="stylesheet" href="../assets/css/variables.css">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .tab-active { border-bottom: 3px solid #E1A94A; color: #1B3D6D; font-weight: 800; }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <div id="header-placeholder"></div>
+
+    <main class="main-container py-16">
+        <div class="text-center mb-12">
+            <h1 class="text-3xl font-black text-navy-900 uppercase">How can we help?</h1>
+            <p class="text-gray-500">Find everything you need to know about Bazaar's Sovereign Marketplace.</p>
+        </div>
+
+        <div class="flex justify-center border-b mb-10 overflow-x-auto whitespace-nowrap">
+            <button onclick="showTab('faq')" class="tab-btn px-6 py-4 text-xs uppercase tracking-widest tab-active" id="btn-faq">General FAQ</button>
+            <button onclick="showTab('shipping')" class="tab-btn px-6 py-4 text-xs uppercase tracking-widest text-gray-400" id="btn-shipping">Shipping & Delivery</button>
+            <button onclick="showTab('returns')" class="tab-btn px-6 py-4 text-xs uppercase tracking-widest text-gray-400" id="btn-returns">Returns & Refunds</button>
+            <button onclick="showTab('payment')" class="tab-btn px-6 py-4 text-xs uppercase tracking-widest text-gray-400" id="btn-payment">Payment (Telebirr)</button>
+        </div>
+
+        <div class="max-w-3xl mx-auto bg-white p-8 shadow-sm border border-gray-100">
+            
+            <div id="faq" class="tab-content space-y-6">
+                <h3 class="font-bold text-xl text-navy-900 border-b pb-2">Frequently Asked Questions</h3>
+                <div class="space-y-4">
+                    <details class="group border-b pb-3 cursor-pointer">
+                        <summary class="font-bold text-sm list-none flex justify-between items-center">
+                            What is Bazaar's "Sovereign Grade"?
+                            <i class="fa-solid fa-plus text-[10px] group-open:rotate-45 transition"></i>
+                        </summary>
+                        <p class="text-sm text-gray-500 mt-2 leading-relaxed">Sovereign Grade indicates products that are directly sourced from Ethiopian cooperatives and verified for export quality.</p>
+                    </details>
+                    <details class="group border-b pb-3 cursor-pointer">
+                        <summary class="font-bold text-sm list-none flex justify-between items-center">
+                            Can I buy in bulk (B2B)?
+                            <i class="fa-solid fa-plus text-[10px] group-open:rotate-45 transition"></i>
+                        </summary>
+                        <p class="text-sm text-gray-500 mt-2">Yes, use our Contact page to request a wholesale quote for quantities over 50 units.</p>
+                    </details>
+                </div>
+            </div>
+
+            <div id="shipping" class="tab-content hidden space-y-6">
+                <h3 class="font-bold text-xl text-navy-900 border-b pb-2">Delivery Information</h3>
+                <div class="bg-blue-50 p-4 border-l-4 border-[#1B3D6D] text-sm text-[#1B3D6D]">
+                    <strong>Delivery Fee Policy:</strong> FREE delivery for orders under 500 ETB. Orders over 500 ETB include a standard logistics fee.
+                </div>
+                <p class="text-sm text-gray-600">We deliver to Addis Ababa within 24 hours and all major regional cities within 2-4 business days.</p>
+            </div>
+
+            <div id="returns" class="tab-content hidden space-y-6">
+                <h3 class="font-bold text-xl text-navy-900 border-b pb-2">Return Policy</h3>
+                <p class="text-sm text-gray-600">Items can be returned within 7 days of delivery if they are unopened and in original packaging.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="../assets/js/components.js"></script>
+    <script>
+        function showTab(tabId) {
+            // Hide all content
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Remove active style from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-gray-400');
+            });
+            
+            // Show selected
+            document.getElementById(tabId).classList.remove('hidden');
+            document.getElementById('btn-' + tabId).classList.add('tab-active');
+            document.getElementById('btn-' + tabId).classList.remove('text-gray-400');
+        }
+    </script>
+</body>
+</html>

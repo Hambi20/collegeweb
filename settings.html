@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sovereign OS | BAZAAR Ethiopia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap');
+        :root { --navy: #0A192F; --gold: #E1A94A; --glass: rgba(255, 255, 255, 0.03); }
+        body { background-color: var(--navy); font-family: 'Inter', sans-serif; color: white; }
+        .glass-card { background: var(--glass); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); }
+        .gold-gradient { background: linear-gradient(135deg, #E1A94A 0%, #B3862B 100%); }
+        .sidebar-item:hover { background: linear-gradient(90deg, rgba(225, 169, 74, 0.1) 0%, transparent 100%); border-left: 4px solid var(--gold); }
+    </style>
+    <main class="flex-grow p-12 bg-[#0A192F] min-h-screen text-white flex justify-center">
+    <div class="w-full max-w-3xl">
+        <header class="mb-16">
+            <h2 class="text-4xl font-black uppercase italic tracking-tighter">System <span class="text-[#E1A94A]">Core</span></h2>
+            <p class="text-[9px] font-black text-white/30 uppercase tracking-[0.4em] mt-2">Platform Logic & API Security</p>
+        </header>
+
+        <div class="space-y-12">
+            <section>
+                <h3 class="text-xs font-black uppercase tracking-[0.3em] text-[#E1A94A] mb-6 border-b border-white/10 pb-2">Market Logic</h3>
+                <div class="space-y-6">
+                    <div class="flex justify-between items-center p-6 glass-card">
+                        <div>
+                            <p class="text-sm font-black uppercase">Global Commission Rate</p>
+                            <p class="text-[10px] text-white/40 uppercase">Default percentage taken from every sale</p>
+                        </div>
+                        <input type="text" value="10%" class="w-24 bg-white/5 border border-white/20 p-3 text-center font-black text-[#E1A94A] outline-none focus:border-[#E1A94A]">
+                    </div>
+                    
+                    <div class="flex justify-between items-center p-6 glass-card">
+                        <div>
+                            <p class="text-sm font-black uppercase">Vendor Self-Registration</p>
+                            <p class="text-[10px] text-white/40 uppercase">Allow new merchants to apply online</p>
+                        </div>
+                        <div class="h-6 w-12 bg-emerald-500 rounded-full relative">
+                            <div class="h-4 w-4 bg-white rounded-full absolute right-1 top-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3 class="text-xs font-black uppercase tracking-[0.3em] text-[#E1A94A] mb-6 border-b border-white/10 pb-2">Encrypted Gateways</h3>
+                <div class="space-y-4">
+                    <div class="p-6 glass-card">
+                        <label class="text-[9px] font-black text-white/40 uppercase block mb-2">Chapa / TeleBirr API Key</label>
+                        <input type="password" value="************************" class="w-full bg-white/5 border border-white/10 p-4 text-xs font-mono outline-none focus:border-[#E1A94A]">
+                    </div>
+                    <div class="p-6 glass-card">
+                        <label class="text-[9px] font-black text-white/40 uppercase block mb-2">Fayda Verification Endpoint</label>
+                        <input type="text" value="https://api.fayda.et/v1/verify" class="w-full bg-white/5 border border-white/10 p-4 text-xs font-mono outline-none focus:border-[#E1A94A]">
+                    </div>
+                </div>
+            </section>
+
+            <button class="w-full bg-[#E1A94A] text-[#1B3D6D] py-5 font-black uppercase text-xs tracking-[0.4em] hover:bg-white transition shadow-2xl">
+                Commit Changes to Core
+            </button>
+        </div>
+    </div>
+</main>

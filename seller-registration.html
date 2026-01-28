@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a Seller | BAZAAR Ethiopia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <div id="header-placeholder"></div>
+
+    <main class="max-w-4xl mx-auto py-16 px-6">
+        <div class="text-center mb-12">
+            <h1 class="text-3xl font-black text-[#1B3D6D] uppercase tracking-tighter">Merchant Onboarding</h1>
+            <p class="text-xs font-bold text-gray-400 uppercase tracking-widest mt-2">Apply for a Sovereign Merchant Account</p>
+        </div>
+
+        <div class="bg-white border border-gray-200 shadow-2xl rounded-sm overflow-hidden">
+            <div class="flex border-b">
+                <div class="w-1/3 p-4 text-center bg-[#1B3D6D] text-white text-[10px] font-black uppercase">1. Business Info</div>
+                <div class="w-1/3 p-4 text-center bg-gray-50 text-gray-400 text-[10px] font-black uppercase">2. Documents</div>
+                <div class="w-1/3 p-4 text-center bg-gray-50 text-gray-400 text-[10px] font-black uppercase">3. Verification</div>
+            </div>
+
+            <form id="seller-app-form" class="p-10 space-y-10">
+                <div class="space-y-6">
+                    <h3 class="text-sm font-black uppercase text-[#E1A94A] border-b pb-2">Legal Identity</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-gray-400 uppercase">Registered Business Name</label>
+                            <input type="text" required class="w-full border-b-2 p-3 font-bold text-sm outline-none focus:border-[#1B3D6D]">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-black text-gray-400 uppercase">TIN Number (10 Digits)</label>
+                            <input type="text" maxlength="10" required class="w-full border-b-2 p-3 font-bold text-sm outline-none focus:border-[#1B3D6D]">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <h3 class="text-sm font-black uppercase text-[#E1A94A] border-b pb-2">Trade Credentials</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-3">
+                            <p class="text-[10px] font-black text-gray-400 uppercase">Valid Trade License (PDF/JPG)</p>
+                            <label class="border-2 border-dashed border-gray-200 p-8 flex flex-col items-center justify-center cursor-pointer hover:bg-gray-50 transition">
+                                <i class="fa-solid fa-file-contract text-2xl text-gray-300"></i>
+                                <span class="text-[9px] font-black mt-2 text-gray-400 uppercase">Attach License</span>
+                                <input type="file" class="hidden">
+                            </label>
+                        </div>
+                        <div class="space-y-3">
+                            <p class="text-[10px] font-black text-gray-400 uppercase">Manager Kebele ID / Passport</p>
+                            <label class="border-2 border-dashed border-gray-200 p-8 flex flex-col items-center justify-center cursor-pointer hover:bg-gray-50 transition">
+                                <i class="fa-solid fa-id-card text-2xl text-gray-300"></i>
+                                <span class="text-[9px] font-black mt-2 text-gray-400 uppercase">Attach ID Copy</span>
+                                <input type="file" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <h3 class="text-sm font-black uppercase text-[#E1A94A] border-b pb-2">Payout Destination</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="text-[10px] font-black text-gray-400 uppercase">Bank Name</label>
+                            <select class="w-full border-b-2 p-3 font-bold text-sm outline-none focus:border-[#1B3D6D] bg-transparent">
+                                <option>Commercial Bank of Ethiopia (CBE)</option>
+                                <option>Dashen Bank</option>
+                                <option>Awash Bank</option>
+                                <option>Telebirr Merchant</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-black text-gray-400 uppercase">Account Number</label>
+                            <input type="text" required class="w-full border-b-2 p-3 font-bold text-sm outline-none focus:border-[#1B3D6D]">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-10">
+                    <button type="submit" class="w-full bg-[#1B3D6D] text-white py-5 font-black uppercase text-xs tracking-[0.4em] shadow-2xl hover:bg-black transition">
+                        Submit Application
+                    </button>
+                    <p class="text-[9px] text-center text-gray-400 mt-4 uppercase font-bold italic">By submitting, you agree to Bazaar's Sovereign Seller Terms & Commission Policy.</p>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="../assets/js/components.js"></script>
+    <script>
+        // FORM SUBMISSION LOGIC (MOCK)
+        document.getElementById('seller-app-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // 1. Simulate API call
+            alert("✅ Application Submitted! Our compliance team will verify your license within 24 hours.");
+            
+            // 2. Mock the "Upgrade" to Vendor
+            localStorage.setItem('BAZAAR_USER_ROLE', 'vendor');
+            
+            // 3. Redirect to Vendor Dashboard
+            window.location.href = '../vendor/dashboard.html';
+            // Add this to your seller-registration.html script section
+document.getElementById('seller-app-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // SAVE THE NEW ROLE
+    localStorage.setItem('BAZAAR_USER_ROLE', 'vendor');
+    
+    // VISUAL FEEDBACK
+    const btn = e.target.querySelector('button');
+    btn.innerHTML = "VERIFYING CREDENTIALS...";
+    btn.classList.replace('bg-[#1B3D6D]', 'bg-green-600');
+
+    // REDIRECT TO VENDOR HOME
+    setTimeout(() => {
+        window.location.href = '../vendor/dashboard.html';
+    }, 1500);
+});
+        });
+    </script>
+</body>
+</html>

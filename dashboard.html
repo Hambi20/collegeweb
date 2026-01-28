@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><title>Vendor Dashboard | BAZAAR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <div id="header-placeholder"></div>
+    <main class="flex max-w-[1600px] mx-auto">
+        <aside id="vendor-sidebar"></aside>
+
+        <section class="flex-grow p-8">
+            <h2 class="text-2xl font-black text-[#1B3D6D] uppercase mb-8">Business Overview</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+                <div class="bg-white p-6 border-b-4 border-b-[#E1A94A] shadow-sm">
+                    <p class="text-[10px] font-black text-gray-400 uppercase">Monthly Sales</p>
+                    <h3 class="text-2xl font-black">42,500 <span class="text-xs">ETB</span></h3>
+                </div>
+                <div class="bg-white p-6 border-b-4 border-b-green-500 shadow-sm">
+                    <p class="text-[10px] font-black text-gray-400 uppercase">Available Payout</p>
+                    <h3 class="text-2xl font-black">12,800 <span class="text-xs">ETB</span></h3>
+                </div>
+                <div class="bg-white p-6 border-b-4 border-b-blue-500 shadow-sm">
+                    <p class="text-[10px] font-black text-gray-400 uppercase">Pending Orders</p>
+                    <h3 class="text-2xl font-black">14</h3>
+                </div>
+                <div class="bg-white p-6 border-b-4 border-b-gray-800 shadow-sm">
+                    <p class="text-[10px] font-black text-gray-400 uppercase">Store Rating</p>
+                    <h3 class="text-2xl font-black">4.8 <i class="fa-solid fa-star text-[#E1A94A] text-sm"></i></h3>
+                </div>
+            </div>
+
+            <div class="bg-white border rounded-sm">
+                <div class="p-6 border-b font-black uppercase text-sm flex justify-between">
+                    <span>Recent Activity</span>
+                    <a href="orders.html" class="text-blue-600 text-[10px]">View All</a>
+                </div>
+                <div class="p-6"><p class="text-gray-400 text-sm italic">Connect your database to see live orders here...</p></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/vendor.js"></script>
+</body>
+</html>

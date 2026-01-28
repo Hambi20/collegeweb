@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Product | BAZAAR Vendor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <div id="header-placeholder"></div>
+
+    <main class="flex max-w-[1600px] mx-auto min-h-screen">
+        <aside id="vendor-sidebar" class="w-72 hidden lg:block"></aside>
+
+        <section class="flex-grow p-4 md:p-10">
+            <div class="mb-8">
+                <h2 class="text-2xl font-black text-[#1B3D6D] uppercase tracking-tighter">List New Product</h2>
+                <p class="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">Publish your inventory to the Sovereign Marketplace</p>
+            </div>
+
+            <form class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white p-8 border border-gray-200 shadow-sm rounded-sm">
+                        <h3 class="text-sm font-black uppercase mb-6 border-b pb-2">Basic Information</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <label class="text-[10px] font-black text-gray-400 uppercase">Product Title</label>
+                                <input type="text" placeholder="e.g. 5KW Hybrid Solar Inverter" class="w-full border-b-2 border-gray-100 p-3 mt-1 focus:border-[#E1A94A] outline-none font-bold text-sm transition">
+                            </div>
+                            <div class="grid grid-cols-2 gap-6">
+                                <div>
+                                    <label class="text-[10px] font-black text-gray-400 uppercase">Category</label>
+                                    <select class="w-full border-b-2 border-gray-100 p-3 mt-1 focus:border-[#E1A94A] outline-none font-bold text-sm bg-transparent">
+                                        <option>Solar & Energy</option>
+                                        <option>Agriculture</option>
+                                        <option>Industrial</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="text-[10px] font-black text-gray-400 uppercase">Brand/Manufacturer</label>
+                                    <input type="text" class="w-full border-b-2 border-gray-100 p-3 mt-1 focus:border-[#E1A94A] outline-none font-bold text-sm">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-black text-gray-400 uppercase">Detailed Description</label>
+                                <textarea rows="5" class="w-full border-2 border-gray-50 p-4 mt-2 focus:border-[#E1A94A] outline-none text-sm" placeholder="Describe the features, benefits, and specifications..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-8 border border-gray-200 shadow-sm rounded-sm">
+                        <h3 class="text-sm font-black uppercase mb-6 border-b pb-2">Media & Images</h3>
+                        <div class="border-2 border-dashed border-gray-200 p-12 text-center hover:border-[#1B3D6D] transition cursor-pointer group">
+                            <i class="fa-solid fa-cloud-arrow-up text-3xl text-gray-300 group-hover:text-[#1B3D6D] mb-4"></i>
+                            <p class="text-xs font-black uppercase text-gray-400">Click to upload or drag and drop</p>
+                            <p class="text-[9px] text-gray-300 mt-2 uppercase italic">Min size 800x800px (JPG, PNG)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-white p-8 border border-gray-200 shadow-sm rounded-sm">
+                        <h3 class="text-sm font-black uppercase mb-6 border-b pb-2 text-[#E1A94A]">Inventory & Pricing</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <label class="text-[10px] font-black text-gray-400 uppercase">Selling Price (ETB)</label>
+                                <input type="number" placeholder="0.00" class="w-full border-b-2 border-gray-100 p-3 mt-1 focus:border-[#E1A94A] outline-none font-black text-lg">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-black text-gray-400 uppercase">Stock Quantity</label>
+                                <input type="number" value="1" class="w-full border-b-2 border-gray-100 p-3 mt-1 focus:border-[#E1A94A] outline-none font-bold text-sm">
+                            </div>
+                            <div class="pt-4">
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" class="w-4 h-4 accent-[#1B3D6D]">
+                                    <span class="text-[10px] font-black uppercase">Enable Bulk Discount</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-[#1B3D6D] p-1 rounded-sm shadow-xl">
+                        <button type="submit" class="w-full bg-[#1B3D6D] text-white py-5 font-black uppercase text-xs tracking-[0.3em] hover:bg-black transition border border-white/20">
+                            Launch Product
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/vendor.js"></script>
+</body>
+</html>

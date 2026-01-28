@@ -1,0 +1,24 @@
+[
+  {
+    "id": "v-101",
+    "name": "Addis Electronics",
+    "slug": "addis-electronics",
+    "logo": "assets/images/vendors/addis-el.jpg",
+    "category": "Electronics",
+    "rating": 4.8,
+    "isVerified": true,
+    "location": "Addis Ababa, Bole",
+    "joinedDate": "2024-01-15"
+  },
+  {
+    "id": "v-202",
+    "name": "Ethio-Crafts",
+    "slug": "ethio-crafts",
+    "logo": "assets/images/vendors/crafts.jpg",
+    "category": "Fashion",
+    "rating": 4.9,
+    "isVerified": true,
+    "location": "Addis Ababa, Piazza",
+    "joinedDate": "2024-02-10"
+  }
+]

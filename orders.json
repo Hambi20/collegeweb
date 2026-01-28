@@ -1,0 +1,23 @@
+[
+  {
+    "orderId": "EB-552109",
+    "customerId": "u-998",
+    "paymentMethod": "telebirr",
+    "totalAmount": 3250.00,
+    "status": "Processing",
+    "items": [
+      {
+        "productId": "p-001",
+        "vendorId": "v-101",
+        "qty": 1,
+        "price": 850
+      },
+      {
+        "productId": "p-002",
+        "vendorId": "v-202",
+        "qty": 1,
+        "price": 2400
+      }
+    ]
+  }
+]

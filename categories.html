@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Categories | BAZAAR Ethiopia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --navy: #1B3D6D; --gold: #E1A94A; }
+        
+        /* Category Card Hover Effects */
+        .category-card:hover .category-bg { transform: scale(1.1); }
+        .category-card:hover .category-overlay { background: rgba(27, 61, 109, 0.85); }
+        .category-card:hover .category-btn { background-color: var(--gold); color: var(--navy); }
+
+        .category-bg { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        .category-overlay { transition: background 0.4s ease; }
+    </style>
+</head>
+<body class="bg-[#F4F7F9]">
+
+    <div id="header-placeholder"></div>
+
+    <main class="max-w-[1400px] mx-auto px-6 py-16 min-h-screen">
+        
+        <div class="mb-16 border-l-8 border-[#E1A94A] pl-8">
+            <h1 class="text-6xl font-black text-[#1B3D6D] uppercase italic tracking-tighter">Market Sectors</h1>
+            <p class="text-[10px] font-black text-gray-400 uppercase tracking-[0.5em] mt-2">Browse the Sovereign Inventory</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <a href="shop.html?cat=fashion" class="category-card relative h-[400px] overflow-hidden group">
+                <div class="category-bg absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1523381235312-da4bdf467e61?auto=format&fit=crop&w=800');"></div>
+                <div class="category-overlay absolute inset-0 bg-[#1B3D6D]/40 flex flex-col justify-end p-8">
+                    <span class="text-[10px] font-black text-[#E1A94A] uppercase tracking-[0.3em] mb-2">Sector 01</span>
+                    <h2 class="text-3xl font-black text-white uppercase italic tracking-tighter mb-4">Habesha Wear & Fashion</h2>
+                    <div class="category-btn inline-block border border-white text-white text-[10px] font-black uppercase tracking-widest px-6 py-3 self-start transition-all">Explore Collection</div>
+                </div>
+            </a>
+
+            <a href="shop.html?cat=tech" class="category-card relative h-[400px] overflow-hidden group">
+                <div class="category-bg absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800');"></div>
+                <div class="category-overlay absolute inset-0 bg-[#1B3D6D]/40 flex flex-col justify-end p-8">
+                    <span class="text-[10px] font-black text-[#E1A94A] uppercase tracking-[0.3em] mb-2">Sector 02</span>
+                    <h2 class="text-3xl font-black text-white uppercase italic tracking-tighter mb-4">Sovereign Tech & Digital</h2>
+                    <div class="category-btn inline-block border border-white text-white text-[10px] font-black uppercase tracking-widest px-6 py-3 self-start transition-all">View Hardware</div>
+                </div>
+            </a>
+
+            <a href="shop.html?cat=coffee" class="category-card relative h-[400px] overflow-hidden group lg:col-span-1">
+                <div class="category-bg absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800');"></div>
+                <div class="category-overlay absolute inset-0 bg-[#1B3D6D]/40 flex flex-col justify-end p-8">
+                    <span class="text-[10px] font-black text-[#E1A94A] uppercase tracking-[0.3em] mb-2">Sector 03</span>
+                    <h2 class="text-3xl font-black text-white uppercase italic tracking-tighter mb-4">Export Quality Coffee</h2>
+                    <div class="category-btn inline-block border border-white text-white text-[10px] font-black uppercase tracking-widest px-6 py-3 self-start transition-all">Order Premium</div>
+                </div>
+            </a>
+
+            <a href="shop.html?cat=home" class="category-card relative h-[300px] overflow-hidden group lg:col-span-2">
+                <div class="category-bg absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1616489953149-804a9194ec0c?auto=format&fit=crop&w=1200');"></div>
+                <div class="category-overlay absolute inset-0 bg-[#1B3D6D]/40 flex flex-col justify-end p-8">
+                    <span class="text-[10px] font-black text-[#E1A94A] uppercase tracking-[0.3em] mb-2">Sector 04</span>
+                    <h2 class="text-3xl font-black text-white uppercase italic tracking-tighter mb-4">Modern Home & Interior</h2>
+                    <div class="category-btn inline-block border border-white text-white text-[10px] font-black uppercase tracking-widest px-6 py-3 self-start transition-all">Style Your Space</div>
+                </div>
+            </a>
+
+            <a href="shop.html?cat=industrial" class="category-card relative h-[300px] overflow-hidden group">
+                <div class="category-bg absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800');"></div>
+                <div class="category-overlay absolute inset-0 bg-[#1B3D6D]/40 flex flex-col justify-end p-8">
+                    <span class="text-[10px] font-black text-[#E1A94A] uppercase tracking-[0.3em] mb-2">Sector 05</span>
+                    <h2 class="text-3xl font-black text-white uppercase italic tracking-tighter mb-4">Industrial Resources</h2>
+                    <div class="category-btn inline-block border border-white text-white text-[10px] font-black uppercase tracking-widest px-6 py-3 self-start transition-all">Bulk Inventory</div>
+                </div>
+            </a>
+
+        </div>
+
+        <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white p-8 border-b-4 border-[#1B3D6D] text-center">
+                <p class="text-3xl font-black text-[#1B3D6D]">12k+</p>
+                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">Active Products</p>
+            </div>
+            <div class="bg-white p-8 border-b-4 border-[#1B3D6D] text-center">
+                <p class="text-3xl font-black text-[#1B3D6D]">850</p>
+                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">Verified Merchants</p>
+            </div>
+            <div class="bg-white p-8 border-b-4 border-[#1B3D6D] text-center">
+                <p class="text-3xl font-black text-[#1B3D6D]">11</p>
+                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">Regions Covered</p>
+            </div>
+            <div class="bg-white p-8 border-b-4 border-[#E1A94A] text-center">
+                <p class="text-3xl font-black text-[#E1A94A]">24/7</p>
+                <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest">Digital Processing</p>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="../assets/js/components.js"></script>
+    
+    <script>
+        // Sync Cart Count immediately on Category Load
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = JSON.parse(localStorage.getItem('BAZAAR_MASTER_DATA')) || [];
+            setTimeout(() => {
+                const badge = document.getElementById('header-cart-count');
+                if(badge) badge.innerText = cart.length;
+            }, 100);
+        });
+    </script>
+</body>
+</html>

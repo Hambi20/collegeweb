@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Intelligence | BAZAAR Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root { --navy: #1B3D6D; --gold: #E1A94A; --critical: #EF4444; }
+        .stock-bar { transition: width 1s ease-in-out; }
+        .inventory-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] min-h-screen font-sans">
+
+    <div class="flex">
+        <main class="flex-grow p-6 md:p-12">
+            
+            <div class="flex flex-col md:row justify-between items-end mb-10 gap-6">
+                <div>
+                    <h1 class="text-4xl font-black text-[#1B3D6D] uppercase italic tracking-tighter">Inventory Ledger</h1>
+                    <p class="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em] mt-1">Real-time Stock Synchronization</p>
+                </div>
+                <div class="flex gap-3">
+                    <button class="bg-white border-2 border-gray-200 text-gray-500 px-6 py-3 text-[10px] font-black uppercase tracking-widest hover:border-[#1B3D6D] hover:text-[#1B3D6D] transition">
+                        <i class="fa-solid fa-download mr-2"></i> Export CSV
+                    </button>
+                    <a href="upload.html" class="bg-[#1B3D6D] text-white px-8 py-3 text-[10px] font-black uppercase tracking-widest hover:bg-[#E1A94A] transition shadow-xl">
+                        <i class="fa-solid fa-plus mr-2"></i> Add New Batch
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white p-6 shadow-sm border-l-4 border-[#1B3D6D]">
+                    <p class="text-[9px] font-black text-gray-400 uppercase">Total SKU count</p>
+                    <h3 class="text-2xl font-black text-[#1B3D6D]">1,248</h3>
+                </div>
+                <div class="bg-white p-6 shadow-sm border-l-4 border-[#E1A94A]">
+                    <p class="text-[9px] font-black text-gray-400 uppercase">Low Stock Alerts</p>
+                    <h3 class="text-2xl font-black text-[#E1A94A]">14</h3>
+                </div>
+                <div class="bg-white p-6 shadow-sm border-l-4 border-red-500">
+                    <p class="text-[9px] font-black text-gray-400 uppercase">Out of Stock</p>
+                    <h3 class="text-2xl font-black text-red-500">3</h3>
+                </div>
+                <div class="bg-white p-6 shadow-sm border-l-4 border-emerald-500">
+                    <p class="text-[9px] font-black text-gray-400 uppercase">Warehouse Value</p>
+                    <h3 class="text-2xl font-black text-[#1B3D6D]">4.2M <span class="text-xs">ETB</span></h3>
+                </div>
+            </div>
+
+            <div class="bg-white shadow-2xl rounded-sm overflow-hidden border border-gray-100">
+                <div class="p-6 border-b border-gray-50 flex justify-between items-center bg-gray-50/50">
+                    <div class="flex gap-4">
+                        <select class="bg-white border border-gray-200 text-[10px] font-black uppercase px-4 py-2 outline-none focus:border-[#1B3D6D]">
+                            <option>All Categories</option>
+                            <option>Solar Energy</option>
+                            <option>Tech & Electronics</option>
+                        </select>
+                        <button class="bg-[#EF4444] text-white px-4 py-2 text-[10px] font-black uppercase tracking-tighter hover:opacity-90">Show Critical Only</button>
+                    </div>
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-gray-300 text-xs"></i>
+                        <input type="text" placeholder="Search SKU or Name..." class="pl-10 pr-4 py-2 border border-gray-200 text-xs outline-none focus:border-[#1B3D6D] w-64">
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="text-[10px] font-black uppercase text-gray-400 border-b border-gray-100">
+                                <th class="p-6">Product & SKU</th>
+                                <th class="p-6">Category</th>
+                                <th class="p-6">Merchant</th>
+                                <th class="p-6">Stock Level</th>
+                                <th class="p-6">Status</th>
+                                <th class="p-6 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-list">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const INVENTORY = [
+            { id: "SKU-9901", name: "High-Efficiency Solar Panel 400W", cat: "Solar", vendor: "Ethio-Solar", stock: 8, max: 50 },
+            { id: "SKU-1022", name: "Premium Yirgacheffe Beans 1kg", cat: "Coffee", vendor: "Yirgacheffe Union", stock: 120, max: 200 },
+            { id: "SKU-4432", name: "Smart Hub Controller V2", cat: "Tech", vendor: "Abyssinia Tech", stock: 2, max: 30 },
+            { id: "SKU-8821", name: "Leather Laptop Sleeve", cat: "Fashion", vendor: "Selam Leather", stock: 0, max: 25 },
+            { id: "SKU-7710", name: "Industrial Water Pump", cat: "Industrial", vendor: "Nile Pumps", stock: 15, max: 20 }
+        ];
+
+        const renderInventory = () => {
+            const list = document.getElementById('inventory-list');
+            list.innerHTML = INVENTORY.map(item => {
+                const percentage = (item.stock / item.max) * 100;
+                let statusColor = "bg-emerald-500";
+                let statusLabel = "In Stock";
+                
+                if (item.stock === 0) {
+                    statusColor = "bg-red-500";
+                    statusLabel = "Out of Stock";
+                } else if (item.stock < 10) {
+                    statusColor = "bg-[#E1A94A]";
+                    statusLabel = "Low Stock";
+                }
+
+                return `
+                <tr class="border-b border-gray-50 hover:bg-gray-50/50 transition-colors">
+                    <td class="p-6">
+                        <p class="text-sm font-black text-[#1B3D6D] uppercase">${item.name}</p>
+                        <p class="text-[9px] font-bold text-gray-400 tracking-widest">${item.id}</p>
+                    </td>
+                    <td class="p-6 text-[10px] font-black text-gray-500 uppercase">${item.cat}</td>
+                    <td class="p-6 text-[10px] font-bold text-[#1B3D6D]">${item.vendor}</td>
+                    <td class="p-6 w-64">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-[10px] font-black text-gray-600">${item.stock} / ${item.max}</span>
+                        </div>
+                        <div class="w-full bg-gray-100 h-1.5 rounded-full overflow-hidden">
+                            <div class="stock-bar h-full ${statusColor}" style="width: ${percentage}%"></div>
+                        </div>
+                    </td>
+                    <td class="p-6">
+                        <span class="text-[8px] font-black uppercase px-2 py-1 ${statusColor} text-white rounded-sm">${statusLabel}</span>
+                    </td>
+                    <td class="p-6 text-right">
+                        <button class="text-gray-300 hover:text-[#1B3D6D] transition mx-2"><i class="fa-solid fa-pen-to-square"></i></button>
+                        <button class="text-gray-300 hover:text-red-500 transition"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+                `;
+            }).join('');
+        };
+
+        document.addEventListener('DOMContentLoaded', renderInventory);
+    </script>
+</body>
+</html>

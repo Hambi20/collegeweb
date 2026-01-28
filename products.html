@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Inventory | BAZAAR Vendor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <div id="header-placeholder"></div>
+    <main class="flex max-w-[1600px] mx-auto min-h-screen">
+        <aside id="vendor-sidebar" class="w-72 hidden lg:block"></aside>
+
+        <section class="flex-grow p-8">
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <h2 class="text-2xl font-black text-[#1B3D6D] uppercase">Live Inventory</h2>
+                    <p class="text-xs text-gray-400 font-bold uppercase tracking-widest">Manage your marketplace listings</p>
+                </div>
+                <a href="add-product.html" class="bg-[#1B3D6D] text-white px-6 py-3 text-[10px] font-black uppercase tracking-widest hover:bg-black transition shadow-lg">
+                    <i class="fa-solid fa-plus mr-2"></i> Add New Product
+                </a>
+            </div>
+
+            <div class="bg-white border border-gray-200 rounded-sm overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-100 border-b border-gray-200">
+                        <tr>
+                            <th class="p-4 text-[10px] font-black uppercase text-gray-400">Product Details</th>
+                            <th class="p-4 text-[10px] font-black uppercase text-gray-400">Category</th>
+                            <th class="p-4 text-[10px] font-black uppercase text-gray-400">Price</th>
+                            <th class="p-4 text-[10px] font-black uppercase text-gray-400">Stock</th>
+                            <th class="p-4 text-[10px] font-black uppercase text-gray-400">Status</th>
+                            <th class="p-4 text-[10px] font-black uppercase text-gray-400 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr class="hover:bg-gray-50 transition">
+                            <td class="p-4 flex items-center gap-4">
+                                <div class="w-12 h-12 bg-gray-100 rounded border flex-shrink-0"></div>
+                                <div>
+                                    <p class="font-bold text-sm uppercase">Solar Panel 200W</p>
+                                    <p class="text-[9px] text-gray-400 font-bold">SKU: BZ-SOL-001</p>
+                                </div>
+                            </td>
+                            <td class="p-4 text-xs font-bold text-gray-600">Energy</td>
+                            <td class="p-4 font-black text-sm text-[#1B3D6D]">12,500 ETB</td>
+                            <td class="p-4 text-xs font-bold">42 Units</td>
+                            <td class="p-4">
+                                <span class="bg-green-100 text-green-700 px-2 py-1 text-[9px] font-black uppercase rounded">Active</span>
+                            </td>
+                            <td class="p-4 text-right space-x-3">
+                                <button class="text-blue-600 hover:underline text-[10px] font-black uppercase">Edit</button>
+                                <button class="text-red-500 hover:underline text-[10px] font-black uppercase">Delete</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/vendor.js"></script>
+</body>
+</html>

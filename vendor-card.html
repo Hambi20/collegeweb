@@ -1,0 +1,14 @@
+<div class="vendor-card">
+    <div class="vendor-logo">
+        <img src="${logo}" alt="${name}">
+        ${isVerified ? `<span class="verified-icon"><i class='bx bxs-check-shield'></i></span>` : ''}
+    </div>
+    <div class="vendor-details">
+        <h4>${name}</h4>
+        <p class="vendor-meta">${category} • ${location}</p>
+        <div class="vendor-stats">
+            <span class="rating"><i class='bx bxs-star'></i> ${rating}</span>
+        </div>
+        <a href="pages/vendor-store.html?id=${id}" class="btn-visit">Visit Store</a>
+    </div>
+</div>

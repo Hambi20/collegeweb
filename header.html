@@ -1,0 +1,167 @@
+/**
+ * BAZAAR Master Component Script
+ * Connects all 15+ pages with dynamic pathing
+ */
+
+function injectComponents() {
+    // 1. PATH RESOLVER: Detects if we are in a subfolder
+    const path = window.location.pathname;
+    const isSubfolder = path.includes('/pages/') || path.includes('/auth/') || path.includes('/account/');
+    const base = isSubfolder ? '../' : '';
+
+    // 2. MASTER HEADER WITH YOUR STYLES
+    const headerHTML = `
+    <style>
+        :root { --bazaar-navy: #1B3D6D; --bazaar-gold: #E1A94A; --amazon-dark: #131921; }
+        .header-main { background-color: var(--bazaar-navy); color: white; }
+        .header-nav { background-color: #232f3e; color: white; }
+        .logo-container {
+            width: 55px; height: 55px; border-radius: 50%; border: 2px solid white;
+            overflow: hidden; background-color: white; display: flex; align-items: center; justify-content: center;
+            transition: transform 0.2s ease; flex-shrink: 0;
+        }
+        .logo-container:hover { transform: scale(1.05); border-color: var(--bazaar-gold); }
+        .logo-img-circle { width: 100%; height: 100%; object-fit: cover; }
+        .search-input:focus { outline: 3px solid var(--bazaar-gold); }
+    </style>
+
+    <header class="w-full shadow-lg font-sans sticky top-0 z-[1000]">
+        <div class="header-main px-4 py-2 flex items-center gap-4 lg:gap-8">
+            <a href="${base}index.html" class="logo-container">
+                <img src="${base}assets/images/logo/lastlogo.jpg" alt="BAZAAR" class="logo-img-circle" onerror="this.src='https://via.placeholder.com/100?text=B'">
+            </a>
+
+            <div class="hidden xl:flex items-center text-xs border border-transparent hover:border-white p-2 cursor-pointer transition">
+                <i class="fa-solid fa-location-dot text-lg mr-2 text-white"></i>
+                <div>
+                    <p class="text-gray-300">Deliver to</p>
+                    <p class="font-bold leading-none text-white uppercase tracking-tighter">All Ethiopia</p>
+                </div>
+            </div>
+
+            <div class="flex-grow flex items-center">
+                <select class="hidden md:block bg-gray-100 text-gray-700 text-xs px-3 h-10 rounded-l-md border-r border-gray-300 outline-none">
+                    <option>All</option>
+                    <option>Agriculture</option>
+                    <option>Solar Tech</option>
+                    <option>Textiles</option>
+                </select>
+                <input type="text" placeholder="Search 50,000+ Products..." class="flex-grow h-10 px-4 text-black search-input outline-none rounded-l-md md:rounded-l-none">
+                <button class="bg-[#E1A94A] hover:bg-[#c9953d] text-navy-900 h-10 px-5 rounded-r-md transition">
+                    <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                </button>
+            </div>
+
+            <div class="flex items-center gap-4 lg:gap-6 text-xs font-bold whitespace-nowrap text-white">
+                <a href="${base}auth/login.html" class="border border-transparent hover:border-white p-1">
+                    <p class="font-normal text-gray-300 text-[10px]">Hello, sign in</p>
+                    <p class="flex items-center">Account <i class="fa-solid fa-caret-down ml-1 text-gray-400"></i></p>
+                </a>
+
+                <a href="${base}pages/cart.html" class="flex items-center border border-transparent hover:border-white p-1 text-sm">
+                    <div class="relative">
+                        <i class="fa-solid fa-cart-shopping text-2xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-[#E1A94A] text-black text-[10px] rounded-full px-1.5 py-0.5 font-black">0</span>
+                    </div>
+                    <span class="ml-2 mt-2 hidden lg:inline">Cart</span>
+                </a>
+            </div>
+        </div>
+
+        <nav class="header-nav px-4 py-1 flex items-center justify-between text-xs text-white">
+            <div class="flex items-center gap-4 uppercase tracking-tighter">
+                <button onclick="toggleMegaMenu()" class="flex items-center font-bold border border-transparent hover:border-white px-2 py-1 transition">
+                    <i class="fa-solid fa-bars text-lg mr-1"></i> All
+                </button>
+                <a href="${base}pages/shop.html" class="border border-transparent hover:border-white px-2 py-1">Shop</a>
+                <a href="${base}pages/marketplace.html" class="border border-transparent hover:border-white px-2 py-1 text-[#E1A94A]">Marketplace</a>
+                <a href="${base}pages/track-order.html" class="border border-transparent hover:border-white px-2 py-1">Track Order</a>
+                <a href="${base}pages/contact.html" class="border border-transparent hover:border-white px-2 py-1">Contact</a>
+                <a href="${base}pages/help-center.html" class="border border-transparent hover:border-white px-2 py-1">Help</a>
+                <a href="${base}pages/about.html" class="hidden sm:block border border-transparent hover:border-white px-2 py-1">About Us</a>
+            </div>
+            <div class="hidden lg:block text-[10px] font-medium text-gray-300 uppercase tracking-widest">
+                <i class="fa-solid fa-bolt text-[#E1A94A] mr-2"></i> FASTEST DELIVERY TO ALL REGIONS
+            </div>
+        </nav>
+    </header>
+
+    <div id="mega-menu" class="fixed inset-0 bg-black/60 z-[9999] hidden">
+        <div class="w-[300px] h-full bg-white text-black shadow-2xl transform transition-all">
+            <div class="bg-[#1B3D6D] text-white p-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-circle-user text-3xl"></i>
+                    <span class="text-lg font-bold">Bazaar Account</span>
+                </div>
+                <button onclick="toggleMegaMenu()" class="text-white text-2xl font-light">&times;</button>
+            </div>
+            <div class="p-6 space-y-6 overflow-y-auto h-[calc(100%-80px)]">
+                <div>
+                    <h3 class="font-black text-xs uppercase text-gray-400 mb-4 tracking-widest">Main Menu</h3>
+                    <ul class="space-y-4 text-sm font-bold">
+                        <li><a href="${base}index.html" class="hover:text-blue-700 block">Home</a></li>
+                        <li><a href="${base}pages/shop.html" class="hover:text-blue-700 block">Shop All Products</a></li>
+                        <li><a href="${base}pages/marketplace.html" class="hover:text-blue-700 block">Marketplace</a></li>
+                        <li><a href="${base}auth/register.html" class="hover:text-blue-700 block text-red-600">Join as Seller</a></li>
+                    </ul>
+                </div>
+                <div class="border-t pt-4">
+                    <h3 class="font-black text-xs uppercase text-gray-400 mb-4 tracking-widest">Help & Settings</h3>
+                    <ul class="space-y-4 text-sm font-bold">
+                        <li><a href="${base}pages/help-center.html" class="hover:text-blue-700 block">Customer Service</a></li>
+                        <li><a href="${base}pages/contact.html" class="hover:text-blue-700 block">Contact Us</a></li>
+                        <li><a href="${base}pages/about.html" class="hover:text-blue-700 block">Our Mission</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>`;
+
+    const footerHTML = `
+    <footer class="bg-[#131921] text-white py-12 mt-20 border-t-4 border-[#E1A94A]">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div>
+                <h4 class="font-black text-xl mb-4 uppercase">Bazaar Ethiopia</h4>
+                <p class="text-xs text-gray-400 leading-relaxed">The Sovereign Marketplace of Ethiopia. 50,000+ Products. Local Trust, Global Speed.</p>
+            </div>
+            <div>
+                <h5 class="text-[#E1A94A] font-bold text-xs uppercase mb-4">Quick Links</h5>
+                <ul class="text-xs space-y-2 text-gray-400">
+                    <li><a href="${base}pages/shop.html">Browse Shop</a></li>
+                    <li><a href="${base}pages/marketplace.html">Marketplace</a></li>
+                    <li><a href="${base}pages/track-order.html">Track Order</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-[#E1A94A] font-bold text-xs uppercase mb-4">Customer Support</h5>
+                <ul class="text-xs space-y-2 text-gray-400">
+                    <li><a href="${base}pages/help-center.html">FAQ</a></li>
+                    <li><a href="${base}pages/contact.html">Contact Us</a></li>
+                    <li><a href="${base}pages/privacy-terms.html">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-[#E1A94A] font-bold text-xs uppercase mb-4">Fast Delivery</h5>
+                <p class="text-[10px] text-gray-400 uppercase tracking-widest">We Ship to all Regions: Addis Ababa, Amhara, Oromia, Tigray, Somali, and beyond.</p>
+            </div>
+        </div>
+    </footer>`;
+
+    // 3. INJECTION POINT
+    const headerPlaceholder = document.getElementById('header-placeholder');
+    const footerPlaceholder = document.getElementById('footer-placeholder');
+
+    if (headerPlaceholder) headerPlaceholder.innerHTML = headerHTML;
+    if (footerPlaceholder) footerPlaceholder.innerHTML = footerHTML;
+}
+
+// 4. GLOBAL MEGA-MENU TOGGLE
+window.toggleMegaMenu = function() {
+    const menu = document.getElementById('mega-menu');
+    if (menu) {
+        menu.classList.toggle('hidden');
+    }
+};
+
+// 5. RUN SCRIPT
+document.addEventListener('DOMContentLoaded', injectComponents);

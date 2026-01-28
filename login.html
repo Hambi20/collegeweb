@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | BAZAAR</title>
+    <link rel="stylesheet" href="../assets/css/variables.css">
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+
+    <div id="header-placeholder"></div>
+
+    <main class="py-20 flex justify-center">
+        <div class="w-full max-w-md bg-white p-10 shadow-xl border border-gray-100 rounded-sm">
+            <h1 class="text-2xl font-black text-navy-900 mb-2">Sign In</h1>
+            <p class="text-xs text-gray-400 uppercase tracking-widest mb-8">Access your Bazaar Account</p>
+
+            <form class="space-y-6">
+                <div>
+                    <label class="block text-[10px] font-bold text-gray-500 uppercase mb-2">Phone or Email</label>
+                    <input type="text" class="w-full border-2 border-gray-100 p-3 rounded-sm outline-none focus:border-[#E1A94A] transition" placeholder="09... or email@domain.com">
+                </div>
+                <div>
+                    <div class="flex justify-between mb-2">
+                        <label class="block text-[10px] font-bold text-gray-500 uppercase">Password</label>
+                        <a href="#" class="text-[10px] text-[#E1A94A] font-bold">Forgot?</a>
+                    </div>
+                    <input type="password" class="w-full border-2 border-gray-100 p-3 rounded-sm outline-none focus:border-[#E1A94A] transition">
+                </div>
+                
+                <button type="submit" class="w-full bg-[#1B3D6D] text-white font-bold py-4 uppercase tracking-widest hover:bg-black transition shadow-lg">
+                    Continue
+                </button>
+            </form>
+
+            <div class="mt-8 pt-6 border-t text-center">
+                <p class="text-xs text-gray-500 mb-4">New to Bazaar?</p>
+                <a href="register.html" class="inline-block w-full border-2 border-navy-900 text-navy-900 font-bold py-3 uppercase text-[10px] tracking-widest hover:bg-navy-900 hover:text-white transition">
+                    Create Your Account
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="../assets/js/components.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | BAZAAR Sovereign Trade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .btn-sovereign { @apply transition-all duration-300 transform active:scale-95; }
+        .spec-row:nth-child(even) { background-color: #f9fafb; }
+    </style>
+</head>
+<body class="bg-white">
+
+    <div id="header-placeholder"></div>
+
+    <main class="max-w-[1400px] mx-auto px-6 py-10">
+        <nav class="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-8 flex items-center gap-2">
+            <a href="marketplace.html" class="hover:text-[#1B3D6D]">Marketplace</a> 
+            <i class="fa-solid fa-chevron-right text-[8px]"></i> 
+            <span id="breadcrumb-cat" class="text-[#E1A94A]">Product Category</span>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            
+            <div class="lg:col-span-7 space-y-4">
+                <div class="group relative aspect-square bg-gray-50 border border-gray-100 overflow-hidden rounded-sm">
+                    <img id="main-image" src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=800" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute top-4 left-4 bg-green-600 text-white text-[9px] font-black px-3 py-1.5 uppercase tracking-widest shadow-xl flex items-center gap-2">
+                        <i class="fa-solid fa-shield-check"></i> Fayda Verified
+                    </div>
+                </div>
+                <div class="grid grid-cols-4 gap-4" id="thumb-grid">
+                    <div class="aspect-square border-2 border-[#E1A94A] cursor-pointer overflow-hidden">
+                        <img onclick="updateMainImage(this.src, this)" src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=200" class="w-full h-full object-cover">
+                    </div>
+                    <div class="aspect-square border border-gray-100 opacity-60 hover:opacity-100 transition cursor-pointer overflow-hidden">
+                        <img onclick="updateMainImage(this.src, this)" src="https://images.unsplash.com/photo-1580915411954-282cb1b0d780?w=200" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col">
+                <span id="product-badge" class="text-[#E1A94A] font-black text-xs uppercase tracking-widest mb-2">Sovereign Export Grade</span>
+                <h1 id="product-title" class="text-4xl font-black text-[#1B3D6D] uppercase italic leading-tight mb-6">Sidama Organic Sun-Dried Coffee (500g)</h1>
+                
+                <div class="bg-gray-50 p-6 border-l-4 border-[#1B3D6D] mb-8">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-[10px] font-black text-gray-400 uppercase">Current Market Price</p>
+                            <div class="flex items-baseline gap-2">
+                                <span id="product-price" class="text-4xl font-black text-[#1B3D6D]">450.00</span>
+                                <span class="text-lg font-bold text-[#1B3D6D]">ETB</span>
+                            </div>
+                        </div>
+                        <span class="bg-green-100 text-green-700 text-[10px] font-black px-3 py-1 rounded-full">IN STOCK</span>
+                    </div>
+                    <p class="text-[10px] text-navy-900 font-bold mt-4 uppercase">
+                        <i class="fa-solid fa-truck-bolt mr-2"></i> Est. Delivery: 24-48 Hours
+                    </p>
+                </div>
+
+                <p id="product-desc" class="text-gray-600 text-sm leading-relaxed mb-8 border-b pb-8">
+                    Directly sourced from the lush highlands of the Sidama region. This Grade 1 Arabica offers a complex floral aroma with notes of citrus and honey.
+                </p>
+
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 mb-2">
+                        <div class="flex items-center border-2 border-[#1B3D6D] rounded-sm">
+                            <button onclick="changeQty(-1)" class="px-4 py-2 hover:bg-gray-100 font-black">-</button>
+                            <input type="text" id="qty-input" value="1" class="w-12 text-center bg-transparent font-black text-[#1B3D6D]" readonly>
+                            <button onclick="changeQty(1)" class="px-4 py-2 hover:bg-gray-100 font-black">+</button>
+                        </div>
+                        <span class="text-[9px] text-gray-400 font-black uppercase">Max 10 Units</span>
+                    </div>
+
+                    <button class="w-full bg-[#E1A94A] text-[#1B3D6D] py-5 font-black uppercase tracking-widest hover:bg-[#1B3D6D] hover:text-white transition-all shadow-lg btn-sovereign">
+                        <i class="fa-solid fa-cart-plus mr-2"></i> Add to Sovereign Cart
+                    </button>
+                    
+                    <button class="w-full bg-[#1B3D6D] text-white py-4 font-black uppercase tracking-widest hover:bg-black transition-all flex items-center justify-center gap-3 btn-sovereign">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Telebirr_Logo.png/800px-Telebirr_Logo.png" class="h-4 brightness-200"> Pay with Telebirr
+                    </button>
+                </div>
+
+                <div class="mt-8 border-t pt-8 flex items-center gap-4">
+                    <div class="w-14 h-14 bg-[#1B3D6D] text-[#E1A94A] rounded-full flex items-center justify-center font-black text-xl shadow-inner">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <div>
+                        <p class="text-[10px] font-black text-gray-400 uppercase tracking-tighter">Verified Merchant</p>
+                        <h4 class="font-black text-[#1B3D6D] uppercase">Ethio-Organic Trading PLC</h4>
+                        <div class="flex gap-4 mt-1">
+                            <span class="text-[9px] font-bold text-green-600 uppercase underline cursor-pointer">View Shop</span>
+                            <span class="text-[9px] font-bold text-gray-400 uppercase"><i class="fa-solid fa-location-dot"></i> Addis Ababa</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="../assets/js/components.js"></script>
+    <script>
+        function updateMainImage(src, thumb) {
+            document.getElementById('main-image').src = src;
+            // Clear all thumb borders
+            document.querySelectorAll('#thumb-grid > div').forEach(d => d.classList.replace('border-[#E1A94A]', 'border-gray-100'));
+            // Set active thumb border
+            thumb.parentElement.classList.replace('border-gray-100', 'border-[#E1A94A]');
+        }
+
+        function changeQty(amt) {
+            let input = document.getElementById('qty-input');
+            let val = parseInt(input.value) + amt;
+            if (val >= 1 && val <= 10) input.value = val;
+        }
+    </script>
+</body>
+</html>

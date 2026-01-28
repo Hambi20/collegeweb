@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | BAZAAR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50">
+    <div id="header-placeholder"></div>
+    <main class="max-w-[1400px] mx-auto px-4 py-10 flex flex-col lg:flex-row gap-8">
+        <aside id="account-sidebar" class="w-full lg:w-72"></aside>
+        <section class="flex-grow">
+            <div class="bg-white border border-gray-200 rounded-sm">
+                <div class="p-6 border-b border-gray-100 bg-gray-50/50">
+                    <h2 class="text-xl font-black uppercase tracking-tighter text-[#1B3D6D]">Sovereign Alerts</h2>
+                </div>
+                <div class="divide-y divide-gray-100">
+                    <div class="p-6 flex gap-6 items-start hover:bg-gray-50 transition border-l-4 border-l-[#E1A94A]">
+                        <div class="w-10 h-10 bg-blue-50 text-[#1B3D6D] rounded-full flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <div>
+                            <h5 class="font-bold text-sm uppercase">Shipment Update</h5>
+                            <p class="text-xs text-gray-500 mt-1 font-medium">Your order #BZ-99201 is now out for delivery in Addis Ababa.</p>
+                            <span class="text-[9px] font-black text-gray-400 mt-3 block uppercase">2 Hours Ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div id="footer-placeholder"></div>
+    <script src="../assets/js/components.js"></script>
+    <script src="../assets/js/account.js"></script>
+</body>
+</html>

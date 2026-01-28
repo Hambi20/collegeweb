@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sovereign OS | BAZAAR Ethiopia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@900&display=swap');
+        :root { --navy: #0A192F; --gold: #E1A94A; --glass: rgba(255, 255, 255, 0.03); }
+        body { background-color: var(--navy); font-family: 'Inter', sans-serif; color: white; }
+        .glass-card { background: var(--glass); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px); }
+        .gold-gradient { background: linear-gradient(135deg, #E1A94A 0%, #B3862B 100%); }
+        .sidebar-item:hover { background: linear-gradient(90deg, rgba(225, 169, 74, 0.1) 0%, transparent 100%); border-left: 4px solid var(--gold); }
+    </style>
+    <main class="flex-grow p-12 bg-[#0A192F] min-h-screen text-white">
+    <div class="flex justify-between items-end mb-12">
+        <div>
+            <h2 class="text-4xl font-black uppercase italic tracking-tighter">Sovereign <span class="text-[#E1A94A]">Buyers</span></h2>
+            <p class="text-[9px] font-black text-white/30 uppercase tracking-[0.4em] mt-2">Verified Citizen & Merchant Registry</p>
+        </div>
+        <div class="bg-white/5 p-4 border border-white/10 flex gap-8">
+            <div class="text-center">
+                <p class="text-[8px] font-black text-white/40 uppercase">Active Users</p>
+                <p class="text-xl font-black">12.4K</p>
+            </div>
+            <div class="text-center border-l border-white/10 pl-8">
+                <p class="text-[8px] font-black text-white/40 uppercase">New Today</p>
+                <p class="text-xl font-black text-emerald-500">+42</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+        <div class="glass-card p-8 group hover:bg-white/5 transition-all relative">
+            <div class="flex justify-between items-start mb-6">
+                <div class="h-14 w-14 bg-white/5 rounded-full flex items-center justify-center border border-white/10">
+                    <i class="fa-solid fa-user-shield text-[#E1A94A]"></i>
+                </div>
+                <span class="text-[8px] font-black uppercase px-2 py-1 bg-emerald-500/10 text-emerald-500">Fayda Verified</span>
+            </div>
+            
+            <h3 class="text-lg font-black uppercase tracking-tight">Abel Tesfaye</h3>
+            <p class="text-[9px] font-bold text-white/30 uppercase mb-6 tracking-widest">ID: CUST-00291-ET</p>
+            
+            <div class="grid grid-cols-2 gap-4 border-t border-white/5 pt-6">
+                <div>
+                    <p class="text-[8px] font-black text-white/40 uppercase">Total Purchase</p>
+                    <p class="text-sm font-black text-[#E1A94A]">152,400 ETB</p>
+                </div>
+                <div>
+                    <p class="text-[8px] font-black text-white/40 uppercase">Frequency</p>
+                    <p class="text-sm font-black uppercase">High (12/mo)</p>
+                </div>
+            </div>
+
+            <div class="mt-8 flex gap-3">
+                <button class="flex-grow bg-white/5 border border-white/10 py-3 text-[9px] font-black uppercase hover:bg-white/10 transition">View History</button>
+                <button class="w-12 bg-white/5 border border-white/10 flex items-center justify-center hover:text-red-500"><i class="fa-solid fa-ban"></i></button>
+            </div>
+        </div>
+        </div>
+</main>
